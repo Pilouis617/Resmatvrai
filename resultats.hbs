@@ -1,0 +1,47 @@
+<p class="results-count" role="status">{{texteResultats}}</p>
+
+{{#catalogueVide}}
+    <div class="empty-state">
+        <h2>Le catalogue est vide</h2>
+        <p>Aucun matériel n'est proposé à la réservation pour le moment.</p>
+    </div>
+{{/catalogueVide}}
+
+{{#aucunResultat}}
+    <div class="empty-state">
+        <h2>Aucun résultat</h2>
+        <p>
+            {{#aRecherche}}Aucun matériel ne correspond à « <strong>{{q}}</strong> ».{{/aRecherche}}
+            {{^aRecherche}}Aucun matériel dans cette catégorie.{{/aRecherche}}
+            Essaie un autre mot-clé ou réinitialise les filtres.
+        </p>
+        <a class="button button-secondary" href="/catalogue">Voir tout le catalogue</a>
+    </div>
+{{/aucunResultat}}
+
+<section class="catalogue-grid">
+    {{#types}}
+        <article class="card">
+            <div class="card-image">{{nom}}</div>
+            <div class="card-body">
+                <span class="badge badge-info">{{categorie.libelle}}</span>
+                <h2>{{nom}}</h2>
+                {{#description}}<p>{{description}}</p>{{/description}}
+                <div class="card-meta">
+                    <span class="field-help">Jusqu'à {{dureeMaxTexte}}</span>
+                    {{#nbExemplaires}}
+                        <span class="badge badge-available">{{nbExemplairesTexte}}</span>
+                    {{/nbExemplaires}}
+                    {{^nbExemplaires}}
+                        <span class="badge badge-unavailable">Indisponible</span>
+                    {{/nbExemplaires}}
+                </div>
+                <div class="card-actions">
+                    {{#nbExemplaires}}
+                        <a class="button" href="/reservations/nouvelle?type={{id}}">Réserver</a>
+                    {{/nbExemplaires}}
+                </div>
+            </div>
+        </article>
+    {{/types}}
+</section>

@@ -1,0 +1,39 @@
+{{> /include/header}}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Catalogue</p>
+        <h1>Matériel disponible</h1>
+        <p>Choisis un équipement puis indique la période pendant laquelle tu en as besoin.</p>
+    </div>
+</div>
+
+<form class="filter-bar" id="recherche-form" action="/catalogue" method="get" role="search">
+    <div class="form-group search-field">
+        <label for="q">Rechercher un matériel</label>
+        <div class="search-input-wrap">
+            <input id="q" name="q" type="search" value="{{q}}" maxlength="100" autocomplete="off"
+                   placeholder="Ex. : caméra, vélo, micro, perceuse…">
+            <button class="search-clear" id="effacer-recherche" type="button"
+                    aria-label="Effacer la recherche" {{^aRecherche}}hidden{{/aRecherche}}>&times;</button>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="categorie">Catégorie</label>
+        <select id="categorie" name="categorie">
+            <option value="">Toutes les catégories</option>
+            {{#categories}}
+                <option value="{{id}}" {{#selected}}selected{{/selected}}>{{libelle}}</option>
+            {{/categories}}
+        </select>
+    </div>
+    <button type="submit">Rechercher</button>
+    <a class="button button-secondary" id="reinitialiser" href="/catalogue"
+       {{^filtreActif}}hidden{{/filtreActif}}>Réinitialiser</a>
+</form>
+
+<div id="resultats" aria-busy="false">
+    {{> /catalogue/resultats}}
+</div>
+
+<script src="/js/catalogue.js" defer></script>
+{{> /include/footer}}
