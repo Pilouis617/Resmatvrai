@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ResMat</title>
+    <script>
+        // MODE SOMBRE (1/3) : on applique tout de suite le thème mémorisé
+        // pour éviter un éclair blanc au chargement de la page.
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('resmat-theme') || 'light');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+<!-- Accessibilité : permet aux utilisateurs du clavier de sauter l'en-tête -->
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="/catalogue">
+            <span class="brand-mark">R</span>
+            <span>ResMat</span>
+        </a>
+        {{#utilisateur}}
+            <nav class="main-nav site-nav" aria-label="Navigation principale">
+                <a href="/catalogue" {{#navCatalogue}}class="active"{{/navCatalogue}}>Catalogue</a>
+                <a href="/reservations" {{#navReservations}}class="active"{{/navReservations}}>Mes réservations</a>
+                {{#estGestionnaire}}
+                    <a href="/gestion" {{#navGestion}}class="active"{{/navGestion}}>Gestion</a>
+                    <a href="/types-materiel" {{#navTypes}}class="active"{{/navTypes}}>Types de matériel</a>
+                {{/estGestionnaire}}
+            </nav>
+        {{/utilisateur}}
+        <div class="header-user">
+            {{#utilisateur}}
+                <span class="field-help">{{prenom}} {{nom}}</span>
+                <form action="/logout" method="post">
+                    <input type="hidden" name="{{csrfParameterName}}" value="{{csrfToken}}">
+                    <button class="button-secondary button-small" type="submit">Déconnexion</button>
+                </form>
+            {{/utilisateur}}
+            {{^utilisateur}}
+                <!-- Visiteur non connecté -->
+                <a href="/login">Se connecter</a>
+                <a class="button button-small" href="/inscription">Créer un compte</a>
+            {{/utilisateur}}
+
+            <!-- MODE SOMBRE (2/3) : le bouton (caché tant que le JavaScript n'est pas chargé) -->
+            <button class="button-secondary button-small" id="theme-toggle" type="button"
+                    aria-pressed="false" hidden>Mode sombre</button>
+        </div>
+    </div>
+</header>
+<main class="container" id="contenu">
+    {{#message}}
+        <div class="alert alert-success" role="status">{{message}}</div>
+    {{/message}}
+    {{#erreur}}
+        <div class="alert alert-error" role="alert">{{erreur}}</div>
+    {{/erreur}}

@@ -1,0 +1,45 @@
+{{> /include/header}}
+<section class="form-card login-card">
+    <p class="eyebrow">Bienvenue</p>
+    <h1>Connexion</h1>
+    <p class="form-intro">Connecte-toi pour réserver du matériel.</p>
+
+    {{#erreurConnexion}}
+        <div class="alert alert-error" role="alert">Identifiant ou mot de passe incorrect.</div>
+    {{/erreurConnexion}}
+    {{#erreurCaptcha}}
+        <div class="alert alert-error" role="alert">Les caractères recopiés ne correspondent pas à l'image. Essaie avec la nouvelle image.</div>
+    {{/erreurCaptcha}}
+    {{#deconnecte}}
+        <div class="alert alert-success" role="status">Tu es bien déconnecté.</div>
+    {{/deconnecte}}
+
+    <form action="/login" method="post">
+        <input type="hidden" name="{{csrfParameterName}}" value="{{csrfToken}}">
+        <div class="form-group">
+            <label for="username">Adresse e-mail ou identifiant</label>
+            <input id="username" name="username" autocomplete="username" required autofocus>
+        </div>
+        <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+<div class="form-group">
+    <label for="captcha">Vérification anti-robot</label>
+    <div class="captcha-row">
+        <img id="captcha-image" src="/captcha" width="220" height="72" alt="Captcha">
+        <button type="button" id="captcha-actualiser" class="captcha-actualiser" hidden>Nouvelle image</button>
+    </div>
+    <input id="captcha" name="captcha" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+</div>        <button type="submit">Se connecter</button>
+    </form>
+
+    <p class="login-alt">Pas encore de compte ? <a href="/inscription">Créer un compte</a></p>
+
+    <p class="field-help login-demo">
+        Comptes de démonstration : <strong>etudiant</strong> ou <strong>gestionnaire</strong>,
+        mot de passe <strong>Demo123!</strong>
+    </p>
+</section>
+<script src="/js/captcha.js" defer></script>
+{{> /include/footer}}

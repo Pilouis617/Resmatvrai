@@ -1,0 +1,13 @@
+<div class="form-group">
+    <label for="captcha">Vérification anti-robot</label>
+    <div class="captcha-row">
+        <!-- L'image est fabriquée par CaptchaController (/captcha) -->
+        <img id="captcha-image" src="/captcha" width="220" height="72"
+             alt="Image contenant 6 caractères déformés à recopier dans le champ ci-dessous">
+        <!-- Affiché par captcha.js (sans JavaScript, recharger la page donne une nouvelle image) -->
+        <button type="button" id="captcha-actualiser" class="captcha-actualiser" hidden>Nouvelle image</button>
+    </div>
+    <input id="captcha" name="captcha" maxlength="10" autocomplete="off"
+           autocapitalize="characters" spellcheck="false" required>
+    <small class="field-help">Recopie les 6 caractères de l'image. Majuscules ou minuscules, peu importe : les lettres I, L et O et les chiffres 0 et 1 ne sont jamais utilisés.</small>
+</div>
